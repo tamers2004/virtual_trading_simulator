@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-bright": "#31394d",
+                      "inverse-surface": "#dae2fd",
+                      "primary": "#adc6ff",
+                      "surface-container": "#171f33",
+                      "on-tertiary-fixed": "#410004",
+                      "on-error": "#690005",
+                      "inverse-primary": "#005ac2",
+                      "primary-fixed-dim": "#adc6ff",
+                      "on-secondary-fixed-variant": "#005236",
+                      "surface-container-highest": "#2d3449",
+                      "secondary-fixed-dim": "#4edea3",
+                      "background": "#0b1326",
+                      "surface-tint": "#adc6ff",
+                      "on-surface": "#dae2fd",
+                      "on-surface-variant": "#c2c6d6",
+                      "on-secondary": "#003824",
+                      "secondary-container": "#00a572",
+                      "on-primary": "#002e6a",
+                      "on-primary-fixed-variant": "#004395",
+                      "primary-container": "#4d8eff",
+                      "secondary-fixed": "#6ffbbe",
+                      "tertiary-fixed-dim": "#ffb3ad",
+                      "on-primary-fixed": "#001a42",
+                      "surface-container-lowest": "#060e20",
+                      "tertiary": "#ffb3ad",
+                      "on-tertiary": "#68000a",
+                      "tertiary-fixed": "#ffdad7",
+                      "secondary": "#4edea3",
+                      "surface-dim": "#0b1326",
+                      "tertiary-container": "#ff5451",
+                      "surface-container-high": "#222a3d",
+                      "error": "#ffb4ab",
+                      "on-tertiary-fixed-variant": "#930013",
+                      "inverse-on-surface": "#283044",
+                      "on-secondary-container": "#00311f",
+                      "on-primary-container": "#00285d",
+                      "on-error-container": "#ffdad6",
+                      "surface-container-low": "#131b2e",
+                      "on-background": "#dae2fd",
+                      "primary-fixed": "#d8e2ff",
+                      "outline-variant": "#424754",
+                      "surface-variant": "#2d3449",
+                      "on-tertiary-container": "#5c0008",
+                      "outline": "#8c909f",
+                      "error-container": "#93000a",
+                      "on-secondary-fixed": "#002113",
+                      "surface": "#0b1326"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "sm": "12px",
+                      "base": "8px",
+                      "lg": "40px",
+                      "md": "24px",
+                      "gutter": "16px",
+                      "xs": "4px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "32px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "data-md": ["JetBrains Mono"],
+                      "headline-sm": ["Inter"],
+                      "label-caps": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "data-lg": ["JetBrains Mono"]
+              },
+              "fontSize": {
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "data-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "data-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .podium-gradient {
+            background: linear-gradient(180deg, rgba(173, 198, 255, 0.1) 0%, rgba(173, 198, 255, 0) 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- SideNavBar -->
+<aside class="h-full w-64 fixed left-0 top-0 bg-surface-container border-r border-outline-variant flex flex-col py-md z-50">
+<div class="px-md mb-lg">
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">Paper Trader Pro</h1>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-70">Institutional Grade</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="show_chart">show_chart</span>
+<span class="font-body-md text-body-md">Trade</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-body-md text-body-md">Portfolio</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 border-l-2 border-primary text-primary bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-body-md text-body-md">Leaderboard</span>
+</a>
+</nav>
+<div class="px-md mt-auto space-y-2">
+<button class="w-full bg-primary text-on-primary py-sm rounded-lg font-body-md font-bold hover:opacity-90 active:scale-95 transition-all">
+                New Trade
+            </button>
+<div class="pt-md border-t border-outline-variant space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span class="font-body-md text-body-md">Support</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="pl-64 min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-64 h-16 bg-surface border-b border-outline-variant flex justify-between items-center px-margin-desktop z-40">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">Leaderboard</span>
+<div class="h-6 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-sm">
+<span class="font-data-md text-data-md text-primary">$100,000.00</span>
+<span class="font-data-md text-data-md text-secondary">+12.5% Today</span>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="flex items-center gap-xs text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Page Content -->
+<main class="pt-16 pb-24 px-margin-desktop">
+<!-- Podium Section -->
+<section class="mt-lg mb-lg">
+<h2 class="font-label-caps text-label-caps text-outline mb-md uppercase tracking-widest">Top Traders of the Week</h2>
+<div class="grid grid-cols-3 gap-gutter items-end max-w-4xl mx-auto">
+<!-- 2nd Place -->
+<div class="flex flex-col items-center">
+<div class="relative mb-sm">
+<img alt="User" class="w-16 h-16 rounded-full border-2 border-outline-variant bg-surface-container-high" data-alt="A professional digital avatar of a young male trader with glasses, styled in a clean vector aesthetic with a minimalist blue background. The lighting is bright and corporate, reflecting a high-tech financial software environment with subtle teal accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGS4Yo7uP5_AYjbGg15JnBYZ0cFdgaGW92dwM8jz-h-O2gCzHPBN80lMH3zCtLbsy-cDXa787JLgvINGvIYMJKJueXrxBNuRIySXRraY5EYwzGDe94GV8cuQRSRozxtyf3OKtO8Hq-rUmMFI5oLY0Hyve180DH-TS42OqcP4inQcG2szB7Si6lMCYgUFp-nIynTDDxoJImzJhsvO7o8kJISTQFTjvjJmObLSnmtm0q47pS6ZB908hUgKR7u0OqOAHsIAXGPcD1O_ua"/>
+<div class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-outline-variant text-on-surface px-2 py-0.5 rounded text-[10px] font-bold">2ND</div>
+</div>
+<div class="w-full h-32 bg-surface-container border border-outline-variant border-b-0 rounded-t-xl flex flex-col items-center justify-center p-md podium-gradient">
+<span class="font-body-md font-bold text-on-surface">Alex.Trades</span>
+<span class="font-data-md text-secondary">+42.1%</span>
+</div>
+</div>
+<!-- 1st Place -->
+<div class="flex flex-col items-center">
+<div class="relative mb-sm scale-110">
+<img alt="User" class="w-20 h-20 rounded-full border-2 border-primary bg-surface-container-high" data-alt="A sophisticated digital avatar of a female investor with a confident expression, rendered in a crisp 2D vector style. The color palette features deep navy and professional primary blue tones, matching a high-stakes financial trading application's aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANijdatV4zQlrXHIeC0FgzMWPyNX0PTWqqP_GG1Dcwn_9z0HeOC1ZbqmIgLg_7hE55ajXTd7dGBp7-bVXM2jezLiwd7vHG3ZVuBiwl1d1ncHqzY-IxHICv3QDdM6ukfGgGgCOdpp6lXS525FZZnJWEHIBT5MCO6em92N1o9RoBEq3rTpRCnAA_phwWiSDfJnCLrzcb1PkuAVdDFrZEb9ApiW6SzVjiV51DMj-g1ONfva_2N6iG0jCMjXJQVbP0MQfOjRp5JMjwrrBI"/>
+<div class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-primary text-on-primary px-3 py-1 rounded text-[12px] font-bold">1ST</div>
+</div>
+<div class="w-full h-44 bg-surface-container-highest border border-primary border-b-0 rounded-t-xl flex flex-col items-center justify-center p-md relative overflow-hidden">
+<div class="absolute top-0 inset-x-0 h-1 bg-primary"></div>
+<span class="font-headline-sm font-bold text-on-surface">CryptoQueen</span>
+<span class="font-data-lg text-secondary">+89.4%</span>
+<span class="font-label-caps text-outline mt-2">$42,900.20 Profit</span>
+</div>
+</div>
+<!-- 3rd Place -->
+<div class="flex flex-col items-center">
+<div class="relative mb-sm">
+<img alt="User" class="w-16 h-16 rounded-full border-2 border-outline-variant bg-surface-container-high" data-alt="A modern digital avatar of a male financial analyst, featuring clean lines and a professional business-casual look. The image uses a minimalist style with a neutral grey background and bright highlights, designed to fit seamlessly into a premium dark-mode paper trading interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5nB-xgUPBE_F5rrB7p5j75yMUCTtFpNqAYEX-DDBnkrzZAIUgvKGDLnAttLIe8ZHnf1Q4YETO_N_HaGH5P2StfaRPZ7FsCQFLWFle8bFLpNkQuW0YOicS4ko0BSuV2kT4qSJl0BiPkpGUR8cpErKLLfxJ_QuazPL9CtLhwkqb1tM5hf9PgNCgFg8nJDFNgpAnaEbKVGO2E8zW_v3EP2oCRB_kkmq013RDJAkdrF9bvzx10Te6d1V-MZU0DrFb47rvVlwiwVO8YTOD"/>
+<div class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-[#CD7F32] text-white px-2 py-0.5 rounded text-[10px] font-bold">3RD</div>
+</div>
+<div class="w-full h-24 bg-surface-container border border-outline-variant border-b-0 rounded-t-xl flex flex-col items-center justify-center p-md podium-gradient">
+<span class="font-body-md font-bold text-on-surface">BullRunner</span>
+<span class="font-data-md text-secondary">+31.8%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Global Rankings Table -->
+<section class="bg-surface-container border border-outline-variant rounded-xl overflow-hidden shadow-2xl">
+<div class="p-md border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<h2 class="font-headline-sm text-on-surface">Global Rankings</h2>
+<div class="flex gap-base">
+<button class="px-4 py-1.5 rounded-full bg-surface-container-highest text-on-surface font-body-md border border-outline-variant">All Time</button>
+<button class="px-4 py-1.5 rounded-full bg-primary text-on-primary font-body-md">This Week</button>
+</div>
+</div>
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-lowest">
+<th class="px-md py-4 font-label-caps text-outline">RANK</th>
+<th class="px-md py-4 font-label-caps text-outline">USER</th>
+<th class="px-md py-4 font-label-caps text-outline text-right">TOTAL RETURN %</th>
+<th class="px-md py-4 font-label-caps text-outline text-right">TOTAL PROFIT</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<!-- Rank 4 -->
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-md py-4">
+<span class="font-data-md text-on-surface">#4</span>
+</td>
+<td class="px-md py-4">
+<div class="flex items-center gap-sm">
+<img class="w-8 h-8 rounded-full bg-surface-bright" data-alt="Minimalist vector avatar of a user." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8xSFsL8h3XKxSy-Tr-ROuMNyiRqK634oyBtISnZUG5O0Urv2r8KfpxwHGk3PiVn62Bzjv0QM1SnHvoRXnb2zkrH-8LJ2xCh_kdLnMAq1IdAzJuWwnMQQ5G-_9MPy_DoarDHYtAmYxsxLr9S0TsaNciWT_SZEULlOlbriXhYbXWvuT4O-zsTYEVqjqjq2-Z1LXNa96_Ooy85ttf6REO3HSEjv7q526ud3lRf7Fdn3QELUrqTwqMNqFExVshh-4W5h4Ihal1n6Ic7TL"/>
+<span class="font-body-md font-semibold text-on-surface">MarketMaker_99</span>
+</div>
+</td>
+<td class="px-md py-4 text-right">
+<span class="font-data-md text-secondary">+28.42%</span>
+</td>
+<td class="px-md py-4 text-right">
+<span class="font-data-md text-on-surface">$12,450.00</span>
+</td>
+</tr>
+<!-- Rank 5 -->
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-md py-4">
+<span class="font-data-md text-on-surface">#5</span>
+</td>
+<td class="px-md py-4">
+<div class="flex items-center gap-sm">
+<img class="w-8 h-8 rounded-full bg-surface-bright" data-alt="Minimalist vector avatar of a user." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSqQprZvjegYMbCs3NkelOZuZ055VqS4GUjP1LuW2pLPOjKRX0kq10kivwKuBblz8fwJ_jruJQ9cTwOojCH4BKY2VPgK2O1ImkymsLoCtc4FhhZb4oYeLChOd0IrJ-PseuAyDH6Fk80mTUKY7VAZ9Yj_5R-KMBZop3MQ8Mkwje8b9dSoNU0NkDDGTifhLqQo9AdXD1u5MWbV-NhpSUKCBP1DwEFl21g135u70kRkGp5uWaM9ZPBT9yLtdM8CxL8aAts-0sfiwUtxxL"/>
+<span class="font-body-md font-semibold text-on-surface">KevCapital</span>
+</div>
+</td>
+<td class="px-md py-4 text-right">
+<span class="font-data-md text-secondary">+25.11%</span>
+</td>
+<td class="px-md py-4 text-right">
+<span class="font-data-md text-on-surface">$9,820.50</span>
+</td>
+</tr>
+<!-- Rank 6 -->
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-md py-4">
+<span class="font-data-md text-on-surface">#6</span>
+</td>
+<td class="px-md py-4">
+<div class="flex items-center gap-sm">
+<img class="w-8 h-8 rounded-full bg-surface-bright" data-alt="Minimalist vector avatar of a user." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiQTkQPCCepitIRmKvRYomUto0yedeAbTugV327Z0S-MSusUcwt91EwaJYHvSOquqtYrxu4xs48SfNO4goDtlC6GBzzTxmT-YdwGT4-MnJ9tB6vkQjsHNMFrF8PE2vJFGASmGJICg9yZ8qdW1hUVCIJqFIjQ3Jnf5O2J1iZ4Awj7PAB4NtVFrO5ovDXj9bAcpLgeyJhW40jrm3cgFEUAufIAYHLz-QjT5uwc_szWlBdDZFUMIyfllzDn2qY1H6jvWjNPumea_5tLY4"/>
+<span class="font-body-md font-semibold text-on-surface">JenInvest</span>
+</div>
+</td>
+<td class="px-md py-4 text-right">
+<span class="font-data-md text-secondary">+22.90%</span>
+</td>
+<td class="px-md py-4 text-right">
+<span class="font-data-md text-on-surface">$8,110.20</span>
+</td>
+</tr>
+<!-- Rank 7 -->
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-md py-4">
+<span class="font-data-md text-on-surface">#7</span>
+</td>
+<td class="px-md py-4">
+<div class="flex items-center gap-sm">
+<img class="w-8 h-8 rounded-full bg-surface-bright" data-alt="Minimalist vector avatar of a user." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgTftq1_h7g-bwtmrZ0tgIgTt9vNApky7GXsvsZAczZ9oufEykgJMWN52CzYBHwwpw6kHxuojw3Ts8UKc1I9jLhzVjRYlLPCxjNU5gVEIse_INsjangI3RQBGiCgnhdXzM8I0czQVcRed2_EVp6szh-1AS0km1p3LxKbtxpRtru8xadVi3ieftbaqfXw1r6rJihQ4XxVB73xLKgC3lKDCjyqIJKp5gPLTEXJQ-oJbU6yqwc_Qt9W9Jr6mFDCWFRmwYMvtS0zLuh1Yx"/>
+<span class="font-body-md font-semibold text-on-surface">LeoX</span>
+</div>
+</td>
+<td class="px-md py-4 text-right">
+<span class="font-data-md text-secondary">+19.55%</span>
+</td>
+<td class="px-md py-4 text-right">
+<span class="font-data-md text-on-surface">$7,440.00</span>
+</td>
+</tr>
+<!-- Rank 8 -->
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-md py-4">
+<span class="font-data-md text-on-surface">#8</span>
+</td>
+<td class="px-md py-4">
+<div class="flex items-center gap-sm">
+<img class="w-8 h-8 rounded-full bg-surface-bright" data-alt="Minimalist vector avatar of a user." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMiVraVvuH3zyVIBbSSSnquvOljRwRWvVcw6rrkbldwQLhb1rgVi_pfrxCCF6UQiWBGUUicZ-n3T0dvFPQuHutHQvX0TFoI8bHkkjTZbiC_seuzXmBo6dmGPDKnvK3yv5IjDuAybBrDEFcXwLE6F3m7y6w7fxJSbT62gpGHiutY8yD-3I1O3MAS3EXz3hnyjgAwCU6T4mM9XNWP4_uWCFKWlYsYwnHn8ktWS44vEOxXc0nJO7eQMsHx2mikFfNtOY5jVwX0FPWFP7v"/>
+<span class="font-body-md font-semibold text-on-surface">TinaTrades</span>
+</div>
+</td>
+<td class="px-md py-4 text-right">
+<span class="font-data-md text-secondary">+18.02%</span>
+</td>
+<td class="px-md py-4 text-right">
+<span class="font-data-md text-on-surface">$6,200.15</span>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+</main>
+<!-- Your Rank Highlight (Bottom Sticky) -->
+<div class="fixed bottom-0 right-0 left-64 bg-primary-container text-on-primary-container px-margin-desktop py-4 flex justify-between items-center shadow-[0_-8px_24px_rgba(0,0,0,0.3)] backdrop-blur-md">
+<div class="flex items-center gap-md">
+<div class="flex flex-col">
+<span class="font-label-caps text-[10px] uppercase opacity-80">Your Global Rank</span>
+<span class="font-headline-sm font-extrabold">#1,242</span>
+</div>
+<div class="h-8 w-px bg-on-primary-container/20"></div>
+<div class="flex items-center gap-sm">
+<img class="w-10 h-10 rounded-full border-2 border-on-primary-container/50" data-alt="A clean, minimalist 2D avatar of a professional user, representing the active trader profile. The style is modern and high-contrast, fitting for a dark-mode institutional financial dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6l4zGLb-D3b5V7KbwuM52iflWsWOsMpaB7Mw5ywvWrwE-2NUaX66uzmzuOO1EJSzv2m05Y2Xcnhcn_V6vI2PcwzSmPiOkkzxO833vOWVI_dXMLEut3XL8lHsOQ_hz27H38s5gWIfaB3C69Ht5qpZttgGLVE3ok91NDpPHYAaZjoAPqHWYiZwVZ6CP8iVyIgSqCi7BZyDalUAAE5dA8Q3QKrDu7BRutxRfDaDdo6Xj73C8KKzhCrqcbfAjE6XqnbW-J7Xzuolu9oMm"/>
+<span class="font-body-lg font-bold">PaperTraderPro_User</span>
+</div>
+</div>
+<div class="flex gap-lg">
+<div class="flex flex-col text-right">
+<span class="font-label-caps text-[10px] uppercase opacity-80">Weekly Return</span>
+<span class="font-data-md font-bold">+12.50%</span>
+</div>
+<div class="flex flex-col text-right">
+<span class="font-label-caps text-[10px] uppercase opacity-80">Percentile</span>
+<span class="font-data-md font-bold">Top 15%</span>
+</div>
+<button class="bg-on-primary-container text-primary-container px-md py-2 rounded font-bold font-body-md hover:opacity-90 active:scale-95 transition-all">
+                    View Stats
+                </button>
+</div>
+</div>
+</div>
+<script>
+        // Simple micro-interaction for table rows
+        document.querySelectorAll('tr').forEach(row => {
+            row.addEventListener('click', () => {
+                row.style.transform = 'scale(0.995)';
+                setTimeout(() => {
+                    row.style.transform = 'scale(1)';
+                }, 100);
+            });
+        });
+    </script>
+</body></html>

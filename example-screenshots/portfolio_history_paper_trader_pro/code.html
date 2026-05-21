@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Portfolio &amp; Transactions | Paper Trader Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for data-heavy sections */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0b1326; }
+        ::-webkit-scrollbar-thumb { background: #334154; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #424754; }
+        
+        .glass-panel {
+            backdrop-filter: blur(8px);
+            background: rgba(30, 41, 59, 0.7);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary/30">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#31394d",
+                        "inverse-surface": "#dae2fd",
+                        "primary": "#adc6ff",
+                        "surface-container": "#171f33",
+                        "on-tertiary-fixed": "#410004",
+                        "on-error": "#690005",
+                        "inverse-primary": "#005ac2",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-secondary-fixed-variant": "#005236",
+                        "surface-container-highest": "#2d3449",
+                        "secondary-fixed-dim": "#4edea3",
+                        "background": "#0b1326",
+                        "surface-tint": "#adc6ff",
+                        "on-surface": "#dae2fd",
+                        "on-surface-variant": "#c2c6d6",
+                        "on-secondary": "#003824",
+                        "secondary-container": "#00a572",
+                        "on-primary": "#002e6a",
+                        "on-primary-fixed-variant": "#004395",
+                        "primary-container": "#4d8eff",
+                        "secondary-fixed": "#6ffbbe",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "on-primary-fixed": "#001a42",
+                        "surface-container-lowest": "#060e20",
+                        "tertiary": "#ffb3ad",
+                        "on-tertiary": "#68000a",
+                        "tertiary-fixed": "#ffdad7",
+                        "secondary": "#4edea3",
+                        "surface-dim": "#0b1326",
+                        "tertiary-container": "#ff5451",
+                        "surface-container-high": "#222a3d",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "inverse-on-surface": "#283044",
+                        "on-secondary-container": "#00311f",
+                        "on-primary-container": "#00285d",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-low": "#131b2e",
+                        "on-background": "#dae2fd",
+                        "primary-fixed": "#d8e2ff",
+                        "outline-variant": "#424754",
+                        "surface-variant": "#2d3449",
+                        "on-tertiary-container": "#5c0008",
+                        "outline": "#8c909f",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed": "#002113",
+                        "surface": "#0b1326"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "base": "8px",
+                        "lg": "40px",
+                        "md": "24px",
+                        "gutter": "16px",
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "data-md": ["JetBrains Mono"],
+                        "headline-sm": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "data-lg": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "data-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "data-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<!-- SideNavBar (Shared Component) -->
+<aside class="h-full w-64 fixed left-0 top-0 bg-surface-container dark:bg-surface-container border-r border-outline-variant dark:border-outline-variant flex flex-col py-md z-50">
+<div class="px-md mb-lg">
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary">Paper Trader Pro</h1>
+<p class="text-on-surface-variant font-label-caps text-[10px] mt-1">Institutional Grade</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="show_chart">show_chart</span>
+<span class="font-body-md">Trade</span>
+</a>
+<!-- Active State: Portfolio -->
+<a class="flex items-center gap-3 px-4 py-3 border-l-2 border-primary text-primary bg-primary/10 hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span class="font-body-md">Portfolio</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-body-md">Leaderboard</span>
+</a>
+</nav>
+<div class="px-md mt-md">
+<button class="w-full bg-primary text-on-primary py-3 rounded-lg font-bold flex items-center justify-center gap-2 Active: opacity-90 transition-opacity">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+                New Trade
+            </button>
+</div>
+<div class="mt-auto border-t border-outline-variant pt-md space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span class="font-body-md">Support</span>
+</a>
+</div>
+</aside>
+<!-- TopAppBar (Shared Component) -->
+<header class="fixed top-0 right-0 left-64 h-16 bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline-variant flex justify-between items-center px-margin-desktop z-40">
+<div class="flex items-center gap-gutter">
+<span class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-surface">Portfolio</span>
+<div class="relative ml-4">
+<span class="absolute inset-y-0 left-3 flex items-center text-outline">
+<span class="material-symbols-outlined text-[20px]" data-icon="search">search</span>
+</span>
+<input class="bg-surface-container border-none rounded-full pl-10 pr-4 py-2 text-body-md focus:ring-1 focus:ring-primary w-64 text-on-surface" placeholder="Search assets..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="text-right">
+<div class="font-data-md text-data-md text-primary">$100,000.00</div>
+<div class="text-[12px] font-bold text-secondary flex items-center justify-end gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span>
+                    +12.5% Today
+                </div>
+</div>
+<div class="flex items-center gap-gutter border-l border-outline-variant pl-gutter">
+<button class="text-on-surface-variant hover:text-primary transition-colors Active: scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors Active: scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="account_circle" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 min-h-screen bg-background p-margin-desktop">
+<!-- Summary Dashboard (Mini-Bento Style) -->
+<div class="grid grid-cols-12 gap-gutter mb-md">
+<div class="col-span-12 lg:col-span-8 bg-surface-container border border-outline-variant rounded-xl p-md flex flex-col justify-between">
+<div>
+<span class="font-label-caps text-outline">Total Equity</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">$128,450.32</h2>
+</div>
+<div class="flex gap-lg mt-md overflow-x-auto pb-2">
+<div class="min-w-[120px]">
+<span class="font-label-caps text-outline block mb-1">Unrealized P/L</span>
+<span class="font-data-lg text-secondary">+$4,210.15</span>
+</div>
+<div class="min-w-[120px]">
+<span class="font-label-caps text-outline block mb-1">Buying Power</span>
+<span class="font-data-lg text-on-surface">$24,192.00</span>
+</div>
+<div class="min-w-[120px]">
+<span class="font-label-caps text-outline block mb-1">Daily Change</span>
+<span class="font-data-lg text-secondary">+2.45%</span>
+</div>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-4 bg-primary/5 border border-primary/20 rounded-xl p-md">
+<span class="font-label-caps text-primary">Portfolio Allocation</span>
+<div class="mt-4 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="text-body-md text-on-surface-variant">Stocks</span>
+<span class="font-data-md text-on-surface">65%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 65%"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-body-md text-on-surface-variant">Crypto</span>
+<span class="font-data-md text-on-surface">25%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary" style="width: 25%"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-body-md text-on-surface-variant">Forex</span>
+<span class="font-data-md text-on-surface">10%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary" style="width: 10%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Filters & Navigation -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-gutter gap-4">
+<div class="flex bg-surface-container p-1 rounded-lg border border-outline-variant">
+<button class="px-6 py-2 rounded-md font-label-caps text-primary bg-primary/10 transition-all" id="tab-holdings" onclick="switchTab('holdings')">Current Holdings</button>
+<button class="px-6 py-2 rounded-md font-label-caps text-on-surface-variant hover:text-on-surface transition-all" id="tab-history" onclick="switchTab('history')">Transaction History</button>
+</div>
+<div class="flex items-center gap-base">
+<span class="text-outline font-label-caps mr-2">Filters</span>
+<select class="bg-surface-container border border-outline-variant rounded-lg text-body-md px-3 py-1.5 focus:border-primary outline-none">
+<option>All Asset Classes</option>
+<option>Stocks</option>
+<option>Crypto</option>
+<option>Forex</option>
+</select>
+<select class="bg-surface-container border border-outline-variant rounded-lg text-body-md px-3 py-1.5 focus:border-primary outline-none">
+<option>Sort by: P/L %</option>
+<option>Sort by: Value</option>
+<option>Sort by: Symbol</option>
+</select>
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="file_download">file_download</span>
+</button>
+</div>
+</div>
+<!-- Data Tables Container -->
+<div class="bg-surface-container border border-outline-variant rounded-xl overflow-hidden">
+<!-- Current Holdings View -->
+<div class="overflow-x-auto" id="view-holdings">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-low/50">
+<th class="p-md font-label-caps text-outline">Asset</th>
+<th class="p-md font-label-caps text-outline text-right">Qty</th>
+<th class="p-md font-label-caps text-outline text-right">Avg Price</th>
+<th class="p-md font-label-caps text-outline text-right">Current Price</th>
+<th class="p-md font-label-caps text-outline text-right">Total Value</th>
+<th class="p-md font-label-caps text-outline text-right">P/L $</th>
+<th class="p-md font-label-caps text-outline text-right">P/L %</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<!-- TSLA -->
+<tr class="hover:bg-surface-container-high transition-colors group">
+<td class="p-md">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-white flex items-center justify-center overflow-hidden">
+<img alt="TSLA" class="w-6 h-6 object-contain" data-alt="A clean, minimalist vector logo of Tesla Motors on a pristine white background. The logo is sharp and high-contrast, representing a modern corporate technology brand. The overall style is professional, clinical, and high-performance, fitting for a premium trading platform interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOF7oPpYov6KoUMyM1jpFKnVqq5-ZEK5bPaxfS0Q0cQZbbdccVlCCqBBGKj-mSr2naS7dgQTGuvGR6sPHtz6y9T3rWKLQfi2tNADh566FFYweoH9mBkeaE6-SEvVudbHaO1fY1adCsfVKN7BaTXTu4GMgZFQSjfulXWquLlWPW-gH5hJV8p2Bf5m5xYZnONikjk73mCKvdB8hZd7RQ6dRe9VCp-l1PgLb_cJIVTrY5arDl1tmPQ4f5oBLZhEpWXTPscnWtYj3u1U9S"/>
+</div>
+<div>
+<div class="font-bold text-on-surface">TSLA</div>
+<div class="text-[11px] text-on-surface-variant">Tesla, Inc.</div>
+</div>
+</div>
+</td>
+<td class="p-md text-right font-data-md">15.00</td>
+<td class="p-md text-right font-data-md">$172.40</td>
+<td class="p-md text-right font-data-md">$245.82</td>
+<td class="p-md text-right font-data-md">$3,687.30</td>
+<td class="p-md text-right font-data-md text-secondary">+$1,101.30</td>
+<td class="p-md text-right font-data-md">
+<span class="bg-secondary/10 text-secondary px-2 py-0.5 rounded text-[12px]">+42.58%</span>
+</td>
+</tr>
+<!-- BTC -->
+<tr class="hover:bg-surface-container-high transition-colors group">
+<td class="p-md">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-primary" data-icon="currency_bitcoin">currency_bitcoin</span>
+</div>
+<div>
+<div class="font-bold text-on-surface">BTC</div>
+<div class="text-[11px] text-on-surface-variant">Bitcoin</div>
+</div>
+</div>
+</td>
+<td class="p-md text-right font-data-md">0.420</td>
+<td class="p-md text-right font-data-md">$58,200.00</td>
+<td class="p-md text-right font-data-md">$64,120.40</td>
+<td class="p-md text-right font-data-md">$26,930.56</td>
+<td class="p-md text-right font-data-md text-secondary">+$2,486.56</td>
+<td class="p-md text-right font-data-md">
+<span class="bg-secondary/10 text-secondary px-2 py-0.5 rounded text-[12px]">+10.17%</span>
+</td>
+</tr>
+<!-- AAPL -->
+<tr class="hover:bg-surface-container-high transition-colors group">
+<td class="p-md">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-white flex items-center justify-center overflow-hidden">
+<img alt="AAPL" class="w-6 h-6 object-contain" data-alt="A classic, crisp Apple logo rendered in a sleek monochromatic silver-gray, perfectly centered on a white background. The icon is high-definition with soft anti-aliasing, embodying high-end consumer technology and institutional reliability. The lighting is neutral and even, ensuring clarity for a sophisticated trading dashboard application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB99YTpzC7MNkcdA7VwL-fahJL1CxF7pFto2ru90aLAoLR32cID0BRY4T0gkbfMQjb9xMCVlOzp0xaizW2ZzDgL03Ui3dSk5kXthu08_gMVXer47c3P73CNzFZg0Z23_CROH6f4MOYm2DOrlyiSTnJgxAlkferhF72du94VzZLju9e09DZXyAZ90cL0a6tUJxSiYx5VAsojvNcObPPhgnvrxvTaacyTsnKV4hEvZa9MDUc-8lI-8BcePkFzZ0EzT_DgwaNJe65j07Kw"/>
+</div>
+<div>
+<div class="font-bold text-on-surface">AAPL</div>
+<div class="text-[11px] text-on-surface-variant">Apple Inc.</div>
+</div>
+</div>
+</td>
+<td class="p-md text-right font-data-md">45.00</td>
+<td class="p-md text-right font-data-md">$192.10</td>
+<td class="p-md text-right font-data-md">$188.42</td>
+<td class="p-md text-right font-data-md">$8,478.90</td>
+<td class="p-md text-right font-data-md text-tertiary-container">-$165.60</td>
+<td class="p-md text-right font-data-md">
+<span class="bg-tertiary-container/10 text-tertiary-container px-2 py-0.5 rounded text-[12px]">-1.91%</span>
+</td>
+</tr>
+<!-- NVIDIA -->
+<tr class="hover:bg-surface-container-high transition-colors group">
+<td class="p-md">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center overflow-hidden">
+<img alt="NVDA" class="w-6 h-6 object-contain" data-alt="The Nvidia corporate logo, a stylized green swirl emblem, depicted with vibrant saturation against a dark, minimalist tech background. The design is sharp and geometric, evoking themes of artificial intelligence, high-speed computing, and market-leading performance. The lighting suggests a futuristic, neon-tinted digital space consistent with a high-stakes paper trading platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy1kDPWfjMJdcB7NkqrNT91CwO6gDxybvk4tBLtYFNn6njMlcSnMm8zKZXmDb86a1_WBoIlOmE8A-TwYpVgkMWeIVI9ZXeX90DlNTV1M2myKjFJl0iLQF2Q9OGrr-CCw2wtfbdy1-hFuzsXCtonnaXoSWPlHf6yOwqAcGVpBJX_VG3pnPVXIG0a5IP-Gx9QFGLDFpHOwyWdCuQAHRcki6Xgl-e1U5g9kYx4il5NfdBWj0PcQOLFXQsX4L3QfoT9F1qH3ICsR7m4Xm3"/>
+</div>
+<div>
+<div class="font-bold text-on-surface">NVDA</div>
+<div class="text-[11px] text-on-surface-variant">NVIDIA Corp</div>
+</div>
+</div>
+</td>
+<td class="p-md text-right font-data-md">12.00</td>
+<td class="p-md text-right font-data-md">$410.00</td>
+<td class="p-md text-right font-data-md">$892.40</td>
+<td class="p-md text-right font-data-md">$10,708.80</td>
+<td class="p-md text-right font-data-md text-secondary">+$5,788.80</td>
+<td class="p-md text-right font-data-md">
+<span class="bg-secondary/10 text-secondary px-2 py-0.5 rounded text-[12px]">+117.65%</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Transaction History View (Hidden by default) -->
+<div class="hidden overflow-x-auto" id="view-history">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-low/50">
+<th class="p-md font-label-caps text-outline">Date &amp; Time</th>
+<th class="p-md font-label-caps text-outline">Type</th>
+<th class="p-md font-label-caps text-outline">Asset</th>
+<th class="p-md font-label-caps text-outline text-right">Qty</th>
+<th class="p-md font-label-caps text-outline text-right">Price</th>
+<th class="p-md font-label-caps text-outline text-right">Total</th>
+<th class="p-md font-label-caps text-outline text-center">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="p-md font-data-md text-on-surface-variant">Oct 24, 2023 · 14:22:10</td>
+<td class="p-md">
+<span class="text-secondary font-bold">BUY</span>
+</td>
+<td class="p-md font-bold">TSLA</td>
+<td class="p-md text-right font-data-md">5.00</td>
+<td class="p-md text-right font-data-md">$170.20</td>
+<td class="p-md text-right font-data-md">$851.00</td>
+<td class="p-md text-center">
+<span class="text-[11px] px-2 py-1 bg-outline-variant/20 rounded-full text-outline font-bold">FILLED</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="p-md font-data-md text-on-surface-variant">Oct 23, 2023 · 09:30:45</td>
+<td class="p-md">
+<span class="text-tertiary-container font-bold">SELL</span>
+</td>
+<td class="p-md font-bold">AMD</td>
+<td class="p-md text-right font-data-md">20.00</td>
+<td class="p-md text-right font-data-md">$112.45</td>
+<td class="p-md text-right font-data-md">$2,249.00</td>
+<td class="p-md text-center">
+<span class="text-[11px] px-2 py-1 bg-outline-variant/20 rounded-full text-outline font-bold">FILLED</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="p-md font-data-md text-on-surface-variant">Oct 22, 2023 · 16:05:12</td>
+<td class="p-md">
+<span class="text-secondary font-bold">BUY</span>
+</td>
+<td class="p-md font-bold">BTC</td>
+<td class="p-md text-right font-data-md">0.05</td>
+<td class="p-md text-right font-data-md">$62,100.00</td>
+<td class="p-md text-right font-data-md">$3,105.00</td>
+<td class="p-md text-center">
+<span class="text-[11px] px-2 py-1 bg-outline-variant/20 rounded-full text-outline font-bold">FILLED</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="p-md font-data-md text-on-surface-variant">Oct 20, 2023 · 11:15:33</td>
+<td class="p-md">
+<span class="text-secondary font-bold">BUY</span>
+</td>
+<td class="p-md font-bold">NVDA</td>
+<td class="p-md text-right font-data-md">2.00</td>
+<td class="p-md text-right font-data-md">$395.00</td>
+<td class="p-md text-right font-data-md">$790.00</td>
+<td class="p-md text-center">
+<span class="text-[11px] px-2 py-1 bg-outline-variant/20 rounded-full text-outline font-bold">FILLED</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Pagination / Footer Actions -->
+<div class="mt-md flex justify-between items-center text-on-surface-variant">
+<span class="text-body-md">Showing 1 to 4 of 24 assets</span>
+<div class="flex gap-base">
+<button class="px-4 py-2 border border-outline-variant rounded hover:bg-surface-container-high transition-colors text-body-md">Previous</button>
+<button class="px-4 py-2 border border-outline-variant rounded bg-primary/10 text-primary transition-colors text-body-md">1</button>
+<button class="px-4 py-2 border border-outline-variant rounded hover:bg-surface-container-high transition-colors text-body-md">2</button>
+<button class="px-4 py-2 border border-outline-variant rounded hover:bg-surface-container-high transition-colors text-body-md">Next</button>
+</div>
+</div>
+</main>
+<script>
+        function switchTab(tab) {
+            const holdingsView = document.getElementById('view-holdings');
+            const historyView = document.getElementById('view-history');
+            const holdingsBtn = document.getElementById('tab-holdings');
+            const historyBtn = document.getElementById('tab-history');
+
+            if (tab === 'holdings') {
+                holdingsView.classList.remove('hidden');
+                historyView.classList.add('hidden');
+                holdingsBtn.classList.add('bg-primary/10', 'text-primary');
+                holdingsBtn.classList.remove('text-on-surface-variant');
+                historyBtn.classList.remove('bg-primary/10', 'text-primary');
+                historyBtn.classList.add('text-on-surface-variant');
+            } else {
+                holdingsView.classList.add('hidden');
+                historyView.classList.remove('hidden');
+                historyBtn.classList.add('bg-primary/10', 'text-primary');
+                historyBtn.classList.remove('text-on-surface-variant');
+                holdingsBtn.classList.remove('bg-primary/10', 'text-primary');
+                holdingsBtn.classList.add('text-on-surface-variant');
+            }
+        }
+    </script>
+</body></html>

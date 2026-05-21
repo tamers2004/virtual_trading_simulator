@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./backend/src:/app/src
+      - ./backend/data:/app/data
+    environment:
+      - JWT_SECRET=paper-trader-pro-secret-key-change-in-production
+      - PORT=3001
+    command: npx ts-node-dev --respawn --transpile-only src/index.ts
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend/src:/app/src
+    depends_on:
+      - backend
+    command: npx vite --host 0.0.0.0
