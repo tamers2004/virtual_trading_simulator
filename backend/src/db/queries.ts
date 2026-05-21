@@ -16,6 +16,40 @@ export const userQueries = {
 
 export const stockQueries = {
   findAll: () => db.prepare('SELECT * FROM stocks ORDER BY symbol').all() as Stock[],
+  findFiltered: (params: { search?: string; sector?: string; sort?: string; order?: string; page?: number; limit?: number }) => {
+    let sql = 'SELECT * FROM stocks WHERE 1=1';
+    const binds: any[] = [];
+
+    if (params.search) {
+      sql += ' AND (symbol LIKE ? OR company_name LIKE ?)';
+      const q = `%${params.search}%`;
+      binds.push(q, q);
+    }
+    if (params.sector) {
+      sql += ' AND sector = ?';
+      binds.push(params.sector);
+    }
+
+    const sort = params.sort || 'symbol';
+    const order = params.order === 'desc' ? 'DESC' : 'ASC';
+    const allowedSort = ['symbol', 'current_price', 'change_percent', 'company_name', 'market_cap', 'sector'];
+    const sortCol = allowedSort.includes(sort) ? sort : 'symbol';
+
+    const countSql = sql;
+    const total = (db.prepare(`SELECT COUNT(*) as count FROM (${countSql})`).get(...binds) as any).count;
+
+    sql += ` ORDER BY ${sortCol} ${order}`;
+
+    const page = params.page || 1;
+    const limit = params.limit || 50;
+    const offset = (page - 1) * limit;
+    sql += ' LIMIT ? OFFSET ?';
+    binds.push(limit, offset);
+
+    const stocks = db.prepare(sql).all(...binds) as Stock[];
+    return { stocks, total, page, limit };
+  },
+  findAllSectors: () => db.prepare('SELECT DISTINCT sector FROM stocks ORDER BY sector').all() as { sector: string }[],
   findById: (id: number) => db.prepare('SELECT * FROM stocks WHERE id = ?').get(id) as Stock | undefined,
   findBySymbol: (symbol: string) => db.prepare('SELECT * FROM stocks WHERE symbol = ?').get(symbol) as Stock | undefined,
   updatePrice: (id: number, price: number, prevClose: number, changePercent: number) => {

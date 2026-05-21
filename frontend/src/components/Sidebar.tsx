@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 
 const navItems = [
   { to: '/dashboard', label: 'Dashboard', icon: 'dashboard' },
+  { to: '/stocks', label: 'Stocks', icon: 'search' },
   { to: '/trade', label: 'Trade', icon: 'show_chart' },
   { to: '/portfolio', label: 'Portfolio', icon: 'account_balance_wallet' },
   { to: '/leaderboard', label: 'Leaderboard', icon: 'leaderboard' },

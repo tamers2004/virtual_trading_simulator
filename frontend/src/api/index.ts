@@ -25,7 +25,11 @@ export const authApi = {
 
 export const stocksApi = {
   list: () => client.get<Stock[]>('/stocks').then((r) => r.data),
+  search: (params?: { search?: string; sector?: string; sort?: string; order?: string; page?: number; limit?: number }) =>
+    client.get<{ stocks: Stock[]; total: number; page: number; limit: number }>('/stocks', { params }).then((r) => r.data),
+  sectors: () => client.get<string[]>('/stocks/sectors').then((r) => r.data),
   get: (id: number) => client.get<Stock>(`/stocks/${id}`).then((r) => r.data),
+  position: (id: number) => client.get<{ quantity: number; avg_price: number; current_value: number; pl: number; pl_percent: number } | null>(`/stocks/${id}/position`).then((r) => r.data),
   history: (id: number, range = '1M') =>
     client.get<PricePoint[]>(`/stocks/${id}/history`, { params: { range } }).then((r) => r.data),
 };
